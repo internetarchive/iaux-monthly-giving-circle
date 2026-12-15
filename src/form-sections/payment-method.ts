@@ -124,7 +124,7 @@ export class MGCEditPaymentMethod extends LitElement {
     this.updateMessage =
       status === 'success'
         ? 'Payment method updated'
-        : 'Failed to update date, please try again';
+        : 'Failed to update payment method, please try again';
 
     if (status === 'success') {
       this.currentlyEditing = false;
