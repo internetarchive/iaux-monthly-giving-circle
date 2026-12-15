@@ -395,6 +395,7 @@ describe('Payment method coordination:', () => {
     ) as MGCButton;
     expect(submitBtn).to.exist;
     expect(submitBtn.isDisabled).to.be.true;
+    expect(paymentMethodEl.querySelector('.submit-hint')).to.exist;
 
     paymentMethodEl.querySelector('ia-mgc-braintree-manager')!.dispatchEvent(
       new CustomEvent('PayPalVaultAuthorized', {
@@ -412,6 +413,7 @@ describe('Payment method coordination:', () => {
     await paymentMethodEl.updateComplete;
 
     expect(submitBtn.isDisabled).to.not.be.true;
+    expect(paymentMethodEl.querySelector('.submit-hint')).to.not.exist;
   });
 
   it('submit button is shown but disabled when no provider is selected', async () => {

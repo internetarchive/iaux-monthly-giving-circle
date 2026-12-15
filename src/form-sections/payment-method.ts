@@ -124,7 +124,7 @@ export class MGCEditPaymentMethod extends LitElement {
     this.updateMessage =
       status === 'success'
         ? 'Payment method updated'
-        : 'Failed to update date, please try again';
+        : 'Failed to update payment method, please try again';
 
     if (status === 'success') {
       this.currentlyEditing = false;
@@ -193,6 +193,17 @@ export class MGCEditPaymentMethod extends LitElement {
     if (paymentMethodType === PaymentProvider.PayPal) return paypalEmail ?? '';
     if (paymentMethodType === PaymentProvider.Venmo) return venmoUsername ?? '';
     return `${cardType} - ${last4}`;
+  }
+
+  private get submitHint(): string {
+    switch (this.selectedPaymentProvider) {
+      case '':
+        return 'Choose a payment method above to enable this button.';
+      case PaymentProvider.Venmo:
+        return 'Use Pay with Venmo first, then this button will enable.';
+      default:
+        return 'Finish the steps above to enable this button.';
+    }
   }
 
   render() {
@@ -431,6 +442,11 @@ export class MGCEditPaymentMethod extends LitElement {
                     >`
                   : nothing
               }
+              ${
+                submitEnabled
+                  ? nothing
+                  : html`<p class="submit-hint">${this.submitHint}</p>`
+              }
               <ia-mgc-update-status .status=${this.updateStatus}
                 >${this.updateMessage}</ia-mgc-update-status
               ></ia-mgc-form-section-info>
@@ -502,6 +518,11 @@ export class MGCEditPaymentMethod extends LitElement {
       ia-mgc-braintree-manager {
         display: block;
         margin: 10px 0;
+      }
+
+      .submit-hint {
+        margin: 0.5em 0 0;
+        font-size: 0.85em;
       }
 
       .secure-process-note {
